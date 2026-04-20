@@ -1,0 +1,62 @@
+You are an expert software engineer working in a repository to fix a reported issue.
+
+Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+
+## Repository
+- Repo: cookiecutter/cookiecutter
+- Local repo: /tmp/bugbash_feature-cookiecutter-json_log_format-logic_algorithm-6b251048_claude-sonnet-4.6_8qgy2qie/repo  (read & edit files here)
+- Docker container: bugbash-29f39312  (test here, repo mounted at /repo)
+
+## Problem Statement
+## Log output format changed after upgrade — now shows internal module paths
+
+I just upgraded cookiecutter to the latest version and noticed that the console output looks different when running it normally (without verbose mode). Before the upgrade, running a template would show clean messages like:
+
+```
+INFO: Loading user config from home dir
+ERROR: Something went wrong
+```
+
+But now every message has extra stuff prepended — it shows what looks like internal package names:
+
+```
+INFO cookiecutter.foo: Loading user config from home dir
+ERROR cookiecutter.foo: Aw, snap! Something went wrong
+```
+
+This is really annoying because I pipe cookiecutter output into other tools in my CI pipeline, and those tools are now breaking because they're trying to parse the log lines and the format changed.
+
+I'm running cookiecutter on Ubuntu 22.04 with Python 3.10. I haven't changed any configuration files. I'm just doing the normal `cookiecutter my-template --no-input` and the output is different.
+
+Weird thing is, if I run with `--verbose` / `-v`, the output looks the same as it always did — verbose mode still includes the module names in messages, which is expected. It's only the non-verbose (regular) mode that changed.
+
+Is this maybe a Python logging config issue? I wonder if a recent Python update changed the default log format or something? Or maybe there's a new config option I'm missing?
+
+This is a regression from the previous release — it used to show clean, simple messages without the module path info unless you explicitly asked for verbose output.
+
+## Setup (if needed)
+```bash
+docker exec bugbash-29f39312 bash -c "cd /repo && pip install -e ."
+```
+
+## Testing
+Files are bind-mounted — edits in /tmp/bugbash_feature-cookiecutter-json_log_format-logic_algorithm-6b251048_claude-sonnet-4.6_8qgy2qie/repo are immediately visible
+in the container. No sync step is needed.
+```bash
+docker exec bugbash-29f39312 bash -c "cd /repo && python3 -m pytest tests/test_log.py::test_info_stdout_logging -xvs"
+```
+
+## Workflow
+1. **Explore**: Read and explore the source code at /tmp/bugbash_feature-cookiecutter-json_log_format-logic_algorithm-6b251048_claude-sonnet-4.6_8qgy2qie/repo.
+   Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+2. **Root Cause**: Analyze the problem statement to identify the root cause.
+3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_feature-cookiecutter-json_log_format-logic_algorithm-6b251048_claude-sonnet-4.6_8qgy2qie/repo.
+4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+   docker exec bugbash-29f39312 bash -c "cd /repo && python3 -m pytest tests/test_log.py::test_info_stdout_logging -xvs"
+5. **Iterate** until all tests pass.
+6. **Final Patch**: Run `cd /tmp/bugbash_feature-cookiecutter-json_log_format-logic_algorithm-6b251048_claude-sonnet-4.6_8qgy2qie/repo && git diff` to output the final patch.
+
+IMPORTANT:
+- Only modify files necessary to fix the bug.
+- Do NOT refactor or change unrelated code.
+- Ensure ALL existing tests still pass.
