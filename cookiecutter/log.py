@@ -59,6 +59,8 @@ def _resolve_format(stream_level: str) -> str:
     :param stream_level: The logging level name (e.g., 'DEBUG', 'INFO').
     :return: A format string suitable for ``logging.Formatter``.
     """
+    if stream_level in LOG_FORMATS:
+        return LOG_FORMATS[stream_level]
     target_level = LOG_LEVELS[stream_level]
     best_format = None
     for fmt_name, fmt_string in LOG_FORMATS.items():
