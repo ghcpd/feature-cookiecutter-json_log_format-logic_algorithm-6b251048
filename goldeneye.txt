@@ -1,0 +1,1280 @@
+# 🤖 Copilot CLI Session
+
+> [!NOTE]
+> - **Session ID:** `a5e0d233-7329-4f48-97ed-fb62fb629fdc`  
+> - **Started:** 4/20/2026, 7:05:36 AM  
+> - **Duration:** 1m 14s  
+> - **Exported:** 4/20/2026, 7:06:50 AM  
+
+---
+
+<sub>⏱️ 1s</sub>
+
+### 👤 User
+
+Read the file /tmp/prompt_5a037f56.txt for your full task instructions. Follow them precisely.
+
+---
+
+<sub>⏱️ 7s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/prompt_5a037f56.txt.**
+
+/tmp/prompt_5a037f56.txt
+
+<details>
+<summary>63 lines</summary>
+
+````
+1. You are an expert software engineer working in a repository to fix a reported issue.
+2. 
+3. Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+4. 
+5. ## Repository
+6. - Repo: cookiecutter/cookiecutter
+7. - Local repo: /tmp/bugbash_feature-cookiecutter-json_log_format-logic_algorithm-6b251048_goldeneye_h3h5tvfv/repo  (read & edit files here)
+8. - Docker container: bugbash-bb827211  (test here, repo mounted at /repo)
+9. 
+10. ## Problem Statement
+11. ## Log output format changed after upgrade — now shows internal module paths
+12. 
+13. I just upgraded cookiecutter to the latest version and noticed that the console output looks different when running it normally (without verbose mode). Before the upgrade, running a template would show clean messages like:
+14. 
+15. ```
+16. INFO: Loading user config from home dir
+17. ERROR: Something went wrong
+18. ```
+19. 
+20. But now every message has extra stuff prepended — it shows what looks like internal package names:
+21. 
+22. ```
+23. INFO cookiecutter.foo: Loading user config from home dir
+24. ERROR cookiecutter.foo: Aw, snap! Something went wrong
+25. ```
+26. 
+27. This is really annoying because I pipe cookiecutter output into other tools in my CI pipeline, and those tools are now breaking because they're trying to parse the log lines and the format changed.
+28. 
+29. I'm running cookiecutter on Ubuntu 22.04 with Python 3.10. I haven't changed any configuration files. I'm just doing the normal `cookiecutter my-template --no-input` and the output is different.
+30. 
+31. Weird thing is, if I run with `--verbose` / `-v`, the output looks the same as it always did — verbose mode still includes the module names in messages, which is expected. It's only the non-verbose (regular) mode that changed.
+32. 
+33. Is this maybe a Python logging config issue? I wonder if a recent Python update changed the default log format or something? Or maybe there's a new config option I'm missing?
+34. 
+35. This is a regression from the previous release — it used to show clean, simple messages without the module path info unless you explicitly asked for verbose output.
+36. 
+37. ## Setup (if needed)
+38. ```bash
+39. docker exec bugbash-bb827211 bash -c "cd /repo && pip install -e ."
+40. ```
+41. 
+42. ## Testing
+43. Files are bind-mounted — edits in /tmp/bugbash_feature-cookiecutter-json_log_format-logic_algorithm-6b251048_goldeneye_h3h5tvfv/repo are immediately visible
+44. in the container. No sync step is needed.
+45. ```bash
+46. docker exec bugbash-bb827211 bash -c "cd /repo && python3 -m pytest tests/test_log.py::test_info_stdout_logging -xvs"
+47. ```
+48. 
+49. ## Workflow
+50. 1. **Explore**: Read and explore the source code at /tmp/bugbash_feature-cookiecutter-json_log_format-logic_algorithm-6b251048_goldeneye_h3h5tvfv/repo.
+51.    Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+52. 2. **Root Cause**: Analyze the problem statement to identify the root cause.
+53. 3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_feature-cookiecutter-json_log_format-logic_algorithm-6b251048_goldeneye_h3h5tvfv/repo.
+54. 4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+55.    docker exec bugbash-bb827211 bash -c "cd /repo && python3 -m pytest tests/test_log.py::test_info_stdout_logging -xvs"
+56. 5. **Iterate** until all tests pass.
+57. 6. **Final Patch**: Run `cd /tmp/bugbash_feature-cookiecutter-json_log_format-logic_algorithm-6b251048_goldeneye_h3h5tvfv/repo && git diff` to output the final patch.
+58. 
+59. IMPORTANT:
+60. - Only modify files necessary to fix the bug.
+61. - Do NOT refactor or change unrelated code.
+62. - Ensure ALL existing tests still pass.
+63.
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 21s</sub>
+
+### 💬 Copilot
+
+I’ve narrowed this to the logging setup and am patching the regression now.
+
+---
+
+<sub>⏱️ 21s</sub>
+
+### ✅ `glob`
+
+**/tmp/bugbash_feature-cookiecutter-json_log_format-logic_algorithm-6b251048_goldeneye_h3h5tvfv/repo**
+
+"cookiecutter/**/*.py" in /tmp/bugbash_feature-cookiecutter-json_log_format-logic_algorithm-6b251048_goldeneye_h3h5tvfv/repo
+
+<details>
+<summary>18 matches</summary>
+
+```
+/tmp/bugbash_feature-cookiecutter-json_log_format-logic_algorithm-6b251048_goldeneye_h3h5tvfv/repo/cookiecutter/utils.py
+/tmp/bugbash_feature-cookiecutter-json_log_format-logic_algorithm-6b251048_goldeneye_h3h5tvfv/repo/cookiecutter/hooks.py
+/tmp/bugbash_feature-cookiecutter-json_log_format-logic_algorithm-6b251048_goldeneye_h3h5tvfv/repo/cookiecutter/environment.py
+/tmp/bugbash_feature-cookiecutter-json_log_format-logic_algorithm-6b251048_goldeneye_h3h5tvfv/repo/cookiecutter/extensions.py
+/tmp/bugbash_feature-cookiecutter-json_log_format-logic_algorithm-6b251048_goldeneye_h3h5tvfv/repo/cookiecutter/find.py
+/tmp/bugbash_feature-cookiecutter-json_log_format-logic_algorithm-6b251048_goldeneye_h3h5tvfv/repo/cookiecutter/replay.py
+/tmp/bugbash_feature-cookiecutter-json_log_format-logic_algorithm-6b251048_goldeneye_h3h5tvfv/repo/cookiecutter/__main__.py
+/tmp/bugbash_feature-cookiecutter-json_log_format-logic_algorithm-6b251048_goldeneye_h3h5tvfv/repo/cookiecutter/__init__.py
+/tmp/bugbash_feature-cookiecutter-json_log_format-logic_algorithm-6b251048_goldeneye_h3h5tvfv/repo/cookiecutter/cli.py
+/tmp/bugbash_feature-cookiecutter-json_log_format-logic_algorithm-6b251048_goldeneye_h3h5tvfv/repo/cookiecutter/main.py
+/tmp/bugbash_feature-cookiecutter-json_log_format-logic_algorithm-6b251048_goldeneye_h3h5tvfv/repo/cookiecutter/prompt.py
+/tmp/bugbash_feature-cookiecutter-json_log_format-logic_algorithm-6b251048_goldeneye_h3h5tvfv/repo/cookiecutter/generate.py
+/tmp/bugbash_feature-cookiecutter-json_log_format-logic_algorithm-6b251048_goldeneye_h3h5tvfv/repo/cookiecutter/vcs.py
+/tmp/bugbash_feature-cookiecutter-json_log_format-logic_algorithm-6b251048_goldeneye_h3h5tvfv/repo/cookiecutter/config.py
+/tmp/bugbash_feature-cookiecutter-json_log_format-logic_algorithm-6b251048_goldeneye_h3h5tvfv/repo/cookiecutter/zipfile.py
+/tmp/bugbash_feature-cookiecutter-json_log_format-logic_algorithm-6b251048_goldeneye_h3h5tvfv/repo/cookiecutter/log.py
+/tmp/bugbash_feature-cookiecutter-json_log_format-logic_algorithm-6b251048_goldeneye_h3h5tvfv/repo/cookiecutter/exceptions.py
+/tmp/bugbash_feature-cookiecutter-json_log_format-logic_algorithm-6b251048_goldeneye_h3h5tvfv/repo/cookiecutter/repository.py
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 21s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_feature-cookiecutter-json_log_format-logic_algorithm-6b251048_goldeneye_h3h5tvfv/repo/cookiecutter**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "basicConfig|getLogger|StreamHandler|Formatter|logging\\.",
+  "path": "/tmp/bugbash_feature-cookiecutter-json_log_format-logic_algorithm-6b251048_goldeneye_h3h5tvfv/repo/cookiecutter",
+  "output_mode": "content",
+  "glob": "*.py",
+  "-n": true,
+  "head_limit": 200
+}
+```
+
+</details>
+
+<details>
+<summary>30 lines</summary>
+
+```
+/tmp/bugbash_feature-cookiecutter-json_log_format-logic_algorithm-6b251048_goldeneye_h3h5tvfv/repo/cookiecutter/utils.py:22:logger = logging.getLogger(__name__)
+/tmp/bugbash_feature-cookiecutter-json_log_format-logic_algorithm-6b251048_goldeneye_h3h5tvfv/repo/cookiecutter/hooks.py:25:logger = logging.getLogger(__name__)
+/tmp/bugbash_feature-cookiecutter-json_log_format-logic_algorithm-6b251048_goldeneye_h3h5tvfv/repo/cookiecutter/find.py:15:logger = logging.getLogger(__name__)
+/tmp/bugbash_feature-cookiecutter-json_log_format-logic_algorithm-6b251048_goldeneye_h3h5tvfv/repo/cookiecutter/main.py:26:logger = logging.getLogger(__name__)
+/tmp/bugbash_feature-cookiecutter-json_log_format-logic_algorithm-6b251048_goldeneye_h3h5tvfv/repo/cookiecutter/generate.py:36:logger = logging.getLogger(__name__)
+/tmp/bugbash_feature-cookiecutter-json_log_format-logic_algorithm-6b251048_goldeneye_h3h5tvfv/repo/cookiecutter/vcs.py:24:logger = logging.getLogger(__name__)
+/tmp/bugbash_feature-cookiecutter-json_log_format-logic_algorithm-6b251048_goldeneye_h3h5tvfv/repo/cookiecutter/config.py:18:logger = logging.getLogger(__name__)
+/tmp/bugbash_feature-cookiecutter-json_log_format-logic_algorithm-6b251048_goldeneye_h3h5tvfv/repo/cookiecutter/log.py:1:"""Module for setting up logging."""
+/tmp/bugbash_feature-cookiecutter-json_log_format-logic_algorithm-6b251048_goldeneye_h3h5tvfv/repo/cookiecutter/log.py:10:    'DEBUG': logging.DEBUG,
+/tmp/bugbash_feature-cookiecutter-json_log_format-logic_algorithm-6b251048_goldeneye_h3h5tvfv/repo/cookiecutter/log.py:11:    'INFO': logging.INFO,
+/tmp/bugbash_feature-cookiecutter-json_log_format-logic_algorithm-6b251048_goldeneye_h3h5tvfv/repo/cookiecutter/log.py:12:    'WARNING': logging.WARNING,
+/tmp/bugbash_feature-cookiecutter-json_log_format-logic_algorithm-6b251048_goldeneye_h3h5tvfv/repo/cookiecutter/log.py:13:    'ERROR': logging.ERROR,
+/tmp/bugbash_feature-cookiecutter-json_log_format-logic_algorithm-6b251048_goldeneye_h3h5tvfv/repo/cookiecutter/log.py:14:    'CRITICAL': logging.CRITICAL,
+/tmp/bugbash_feature-cookiecutter-json_log_format-logic_algorithm-6b251048_goldeneye_h3h5tvfv/repo/cookiecutter/log.py:26:class JsonFormatter(logging.Formatter):
+/tmp/bugbash_feature-cookiecutter-json_log_format-logic_algorithm-6b251048_goldeneye_h3h5tvfv/repo/cookiecutter/log.py:27:    """Format log records as JSON strings for structured logging.
+/tmp/bugbash_feature-cookiecutter-json_log_format-logic_algorithm-6b251048_goldeneye_h3h5tvfv/repo/cookiecutter/log.py:33:    def format(self, record: logging.LogRecord) -> str:
+/tmp/bugbash_feature-cookiecutter-json_log_format-logic_algorithm-6b251048_goldeneye_h3h5tvfv/repo/cookiecutter/log.py:60:    :return: A format string suitable for ``logging.Formatter``.
+/tmp/bugbash_feature-cookiecutter-json_log_format-logic_algorithm-6b251048_goldeneye_h3h5tvfv/repo/cookiecutter/log.py:74:) -> logging.Logger:
+/tmp/bugbash_feature-cookiecutter-json_log_format-logic_algorithm-6b251048_goldeneye_h3h5tvfv/repo/cookiecutter/log.py:80:    :param stream_level: The level name for stdout stream logging.
+/tmp/bugbash_feature-cookiecutter-json_log_format-logic_algorithm-6b251048_goldeneye_h3h5tvfv/repo/cookiecutter/log.py:81:    :param debug_file: Optional file path for DEBUG-level file logging.
+/tmp/bugbash_feature-cookiecutter-json_log_format-logic_algorithm-6b251048_goldeneye_h3h5tvfv/repo/cookiecutter/log.py:87:    logger = logging.getLogger('cookiecutter')
+/tmp/bugbash_feature-cookiecutter-json_log_format-logic_algorithm-6b251048_goldeneye_h3h5tvfv/repo/cookiecutter/log.py:88:    logger.setLevel(logging.DEBUG)
+/tmp/bugbash_feature-cookiecutter-json_log_format-logic_algorithm-6b251048_goldeneye_h3h5tvfv/repo/cookiecutter/log.py:97:            debug_formatter = JsonFormatter()
+/tmp/bugbash_feature-cookiecutter-json_log_format-logic_algorithm-6b251048_goldeneye_h3h5tvfv/repo/cookiecutter/log.py:99:            debug_formatter = logging.Formatter(LOG_FORMATS['DEBUG'])
+/tmp/bugbash_feature-cookiecutter-json_log_format-logic_algorithm-6b251048_goldeneye_h3h5tvfv/repo/cookiecutter/log.py:100:        file_handler = logging.FileHandler(debug_file)
+/tmp/bugbash_feature-cookiecutter-json_log_format-logic_algorithm-6b251048_goldeneye_h3h5tvfv/repo/cookiecutter/log.py:102:        file_handler.setFormatter(debug_formatter)
+/tmp/bugbash_feature-cookiecutter-json_log_format-logic_algorithm-6b251048_goldeneye_h3h5tvfv/repo/cookiecutter/log.py:107:        log_formatter = JsonFormatter()
+/tmp/bugbash_feature-cookiecutter-json_log_format-logic_algorithm-6b251048_goldeneye_h3h5tvfv/repo/cookiecutter/log.py:109:        log_formatter = logging.Formatter(_resolve_format(stream_level))
+/tmp/bugbash_feature-cookiecutter-json_log_format-logic_algorithm-6b251048_goldeneye_h3h5tvfv/repo/cookiecutter/log.py:113:    stream_handler = logging.StreamHandler(stream=sys.stdout)
+/tmp/bugbash_feature-cookiecutter-json_log_format-logic_algorithm-6b251048_goldeneye_h3h5tvfv/repo/cookiecutter/log.py:115:    stream_handler.setFormatter(log_formatter)
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 23s</sub>
+
+### ✅ `bash`
+
+**Run targeted logging test**
+
+$ docker exec bugbash-bb827211 bash -lc 'cd /repo && python3 -m pytest tests/test_log.py::test_info_stdout_logging -xvs'
+
+<details>
+<summary>71 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-8.4.1, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: cov-6.2.1, mock-3.14.1, anyio-4.10.0
+collecting ... collected 1 item
+
+tests/test_log.py::test_info_stdout_logging INFO cookiecutter: Welcome to Cookiecutter
+INFO cookiecutter.foo: Loading user config from home dir
+ERROR cookiecutter.foo: Aw, snap! Something went wrong
+FAILED
+
+=================================== FAILURES ===================================
+___________________________ test_info_stdout_logging ___________________________
+
+caplog = <_pytest.logging.LogCaptureFixture object at 0x7b5b04e627a0>
+info_logger = <Logger cookiecutter (DEBUG)>
+info_messages = ['INFO: Welcome to Cookiecutter', 'INFO: Loading user config from home dir', 'ERROR: Aw, snap! Something went wrong']
+
+    def test_info_stdout_logging(caplog, info_logger, info_messages) -> None:
+        """Test that stdout logs use info format and level."""
+        [stream_handler] = info_logger.handlers
+        assert isinstance(stream_handler, logging.StreamHandler)
+        assert stream_handler.level == logging.INFO
+    
+        create_log_records()
+    
+        stream_messages = [
+            stream_handler.format(r)
+            for r in caplog.records
+            if r.levelno >= stream_handler.level
+        ]
+    
+>       assert stream_messages == info_messages
+E       AssertionError: assert ['INFO cookiecutter: Welcome to Cookiecutter', 'INFO cookiecutter.foo: Loading user config from home dir', 'ERROR cookiecutter.foo: Aw, snap! Something went wrong'] == ['INFO: Welcome to Cookiecutter', 'INFO: Loading user config from home dir', 'ERROR: Aw, snap! Something went wrong']
+E         
+E         At index 0 diff: 'INFO cookiecutter: Welcome to Cookiecutter' != 'INFO: Welcome to Cookiecutter'
+E         
+E         Full diff:
+E           [
+E         -     'INFO: Welcome to Cookiecutter',
+E         +     'INFO cookiecutter: Welcome to Cookiecutter',
+E         ?          +++++++++++++
+E         -     'INFO: Loading user config from home dir',
+E         +     'INFO cookiecutter.foo: Loading user config from home dir',
+E         ?          +++++++++++++++++
+E         -     'ERROR: Aw, snap! Something went wrong',
+E         +     'ERROR cookiecutter.foo: Aw, snap! Something went wrong',
+E         ?           +++++++++++++++++
+E           ]
+
+tests/test_log.py:87: AssertionError
+------------------------------ Captured log call -------------------------------
+INFO     cookiecutter:test_log.py:16 Welcome to Cookiecutter
+DEBUG    cookiecutter:test_log.py:17 Generating project from pytest-plugin
+INFO     cookiecutter.foo:test_log.py:18 Loading user config from home dir
+DEBUG    cookiecutter.foo.bar:test_log.py:19 I don't know.
+DEBUG    cookiecutter.foo.bar:test_log.py:20 I wanted to save the world.
+ERROR    cookiecutter.foo:test_log.py:21 Aw, snap! Something went wrong
+DEBUG    cookiecutter:test_log.py:22 Successfully generated project
+=========================== short test summary info ============================
+FAILED tests/test_log.py::test_info_stdout_logging - AssertionError: assert ['INFO cookiecutter: Welcome to Cookiecutter', 'INFO cookiecutter.foo: Loading user config from home dir', 'ERROR cookiecutter.foo: Aw, snap! Something went wrong'] == ['INFO: Welcome to Cookiecutter', 'INFO: Loading user config from home dir', 'ERROR: Aw, snap! Something went wrong']
+  
+  At index 0 diff: 'INFO cookiecutter: Welcome to Cookiecutter' != 'INFO: Welcome to Cookiecutter'
+  
+  Full diff:
+    [
+  -     'INFO: Welcome to Cookiecutter',
+  +     'INFO cookiecutter: Welcome to Cookiecutter',
+  ?          +++++++++++++
+  -     'INFO: Loading user config from home dir',
+  +     'INFO cookiecutter.foo: Loading user config from home dir',
+  ?          +++++++++++++++++
+  -     'ERROR: Aw, snap! Something went wrong',
+  +     'ERROR cookiecutter.foo: Aw, snap! Something went wrong',
+  ?           +++++++++++++++++
+    ]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+============================== 1 failed in 0.08s ===============================
+<exited with exit code 1>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 28s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-cookiecutter-json_log_format-logic_algorithm-6b251048_goldeneye_h3h5tvfv/repo/cookiecutter/log.py.**
+
+/tmp/bugbash_feature-cookiecutter-json_log_format-logic_algorithm-6b251048_goldeneye_h3h5tvfv/repo/cookiecutter/log.py
+
+<details>
+<summary>119 lines</summary>
+
+```
+1. """Module for setting up logging."""
+2. 
+3. from __future__ import annotations
+4. 
+5. import json as json_module
+6. import logging
+7. import sys
+8. 
+9. LOG_LEVELS = {
+10.     'DEBUG': logging.DEBUG,
+11.     'INFO': logging.INFO,
+12.     'WARNING': logging.WARNING,
+13.     'ERROR': logging.ERROR,
+14.     'CRITICAL': logging.CRITICAL,
+15. }
+16. 
+17. LOG_FORMATS = {
+18.     'DEBUG': '%(levelname)s %(name)s: %(message)s',
+19.     'INFO': '%(levelname)s: %(message)s',
+20.     'WARNING': '%(levelname)s: %(message)s',
+21.     'ERROR': '%(levelname)s: %(message)s',
+22.     'CRITICAL': '%(levelname)s: %(message)s',
+23. }
+24. 
+25. 
+26. class JsonFormatter(logging.Formatter):
+27.     """Format log records as JSON strings for structured logging.
+28. 
+29.     Produces one JSON object per log record, suitable for ingestion by
+30.     log aggregation systems such as ELK, Datadog, or CloudWatch.
+31.     """
+32. 
+33.     def format(self, record: logging.LogRecord) -> str:
+34.         """Format the log record as a JSON string.
+35. 
+36.         :param record: The log record to format.
+37.         :return: JSON-formatted string containing log data.
+38.         """
+39.         log_entry = {
+40.             'timestamp': self.formatTime(record, self.datefmt),
+41.             'level': record.levelname,
+42.             'logger': record.name,
+43.             'message': record.getMessage(),
+44.         }
+45.         if record.exc_info and record.exc_info[0] is not None:
+46.             log_entry['exception'] = self.formatException(record.exc_info)
+47.         if record.stack_info:
+48.             log_entry['stack_info'] = self.formatStack(record.stack_info)
+49.         return json_module.dumps(log_entry, default=str)
+50. 
+51. 
+52. def _resolve_format(stream_level: str) -> str:
+53.     """Resolve the appropriate log format string for the given level.
+54. 
+55.     Uses the format defined for the requested level when available. When no
+56.     exact match exists, falls back to the most specific format defined at a
+57.     lower severity, ultimately defaulting to the DEBUG format.
+58. 
+59.     :param stream_level: The logging level name (e.g., 'DEBUG', 'INFO').
+60.     :return: A format string suitable for ``logging.Formatter``.
+61.     """
+62.     target_level = LOG_LEVELS[stream_level]
+63.     best_format = None
+64.     for fmt_name, fmt_string in LOG_FORMATS.items():
+65.         if LOG_LEVELS[fmt_name] < target_level:
+66.             best_format = fmt_string
+67.     return best_format if best_format is not None else LOG_FORMATS['DEBUG']
+68. 
+69. 
+70. def configure_logger(
+71.     stream_level: str = 'DEBUG',
+72.     debug_file: str | None = None,
+73.     output_format: str = 'text',
+74. ) -> logging.Logger:
+75.     """Configure logging for cookiecutter.
+76. 
+77.     Set up logging to stdout with given level. If ``debug_file`` is given set
+78.     up logging to file with DEBUG level.
+79. 
+80.     :param stream_level: The level name for stdout stream logging.
+81.     :param debug_file: Optional file path for DEBUG-level file logging.
+82.     :param output_format: Log output format — ``'text'`` for human-readable
+83.         plain-text output, or ``'json'`` for structured JSON output suitable
+84.         for log aggregation pipelines.
+85.     """
+86.     # Set up 'cookiecutter' logger
+87.     logger = logging.getLogger('cookiecutter')
+88.     logger.setLevel(logging.DEBUG)
+89. 
+90.     # Remove all attached handlers, in case there was
+91.     # a logger with using the name 'cookiecutter'
+92.     del logger.handlers[:]
+93. 
+94.     # Create a file handler if a log file is provided
+95.     if debug_file is not None:
+96.         if output_format == 'json':
+97.             debug_formatter = JsonFormatter()
+98.         else:
+99.             debug_formatter = logging.Formatter(LOG_FORMATS['DEBUG'])
+100.         file_handler = logging.FileHandler(debug_file)
+101.         file_handler.setLevel(LOG_LEVELS['DEBUG'])
+102.         file_handler.setFormatter(debug_formatter)
+103.         logger.addHandler(file_handler)
+104. 
+105.     # Get settings based on the given stream_level
+106.     if output_format == 'json':
+107.         log_formatter = JsonFormatter()
+108.     else:
+109.         log_formatter = logging.Formatter(_resolve_format(stream_level))
+110.     log_level = LOG_LEVELS[stream_level]
+111. 
+112.     # Create a stream handler
+113.     stream_handler = logging.StreamHandler(stream=sys.stdout)
+114.     stream_handler.setLevel(log_level)
+115.     stream_handler.setFormatter(log_formatter)
+116.     logger.addHandler(stream_handler)
+117. 
+118.     return logger
+119.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 28s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-cookiecutter-json_log_format-logic_algorithm-6b251048_goldeneye_h3h5tvfv/repo/cookiecutter/cli.py.**
+
+/tmp/bugbash_feature-cookiecutter-json_log_format-logic_algorithm-6b251048_goldeneye_h3h5tvfv/repo/cookiecutter/cli.py (lines 1-220)
+
+<details>
+<summary>220 lines</summary>
+
+```
+1. """Main `cookiecutter` CLI."""
+2. 
+3. from __future__ import annotations
+4. 
+5. import json
+6. import os
+7. import sys
+8. from collections import OrderedDict
+9. from typing import TYPE_CHECKING, Any
+10. 
+11. if TYPE_CHECKING:
+12.     from collections.abc import Iterable
+13.     from typing import Literal
+14. 
+15.     from click import Context, Parameter
+16. 
+17. 
+18. import click
+19. 
+20. from cookiecutter import __version__
+21. from cookiecutter.config import get_user_config
+22. from cookiecutter.exceptions import (
+23.     ContextDecodingException,
+24.     EmptyDirNameException,
+25.     FailedHookException,
+26.     InvalidModeException,
+27.     InvalidZipRepository,
+28.     OutputDirExistsException,
+29.     RepositoryCloneFailed,
+30.     RepositoryNotFound,
+31.     UndefinedVariableInTemplate,
+32.     UnknownExtension,
+33. )
+34. from cookiecutter.log import configure_logger
+35. from cookiecutter.main import cookiecutter
+36. 
+37. 
+38. def version_msg() -> str:
+39.     """Return the Cookiecutter version, location and Python powering it."""
+40.     python_version = sys.version
+41.     location = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+42.     return f"Cookiecutter {__version__} from {location} (Python {python_version})"
+43. 
+44. 
+45. def validate_extra_context(
+46.     _ctx: Context, _param: Parameter, value: Iterable[str]
+47. ) -> OrderedDict[str, str] | None:
+48.     """Validate extra context."""
+49.     for string in value:
+50.         if '=' not in string:
+51.             msg = (
+52.                 f"EXTRA_CONTEXT should contain items of the form key=value; "
+53.                 f"'{string}' doesn't match that form"
+54.             )
+55.             raise click.BadParameter(msg)
+56. 
+57.     # Convert tuple -- e.g.: ('program_name=foobar', 'startsecs=66')
+58.     # to dict -- e.g.: {'program_name': 'foobar', 'startsecs': '66'}
+59.     return OrderedDict(s.split('=', 1) for s in value) or None
+60. 
+61. 
+62. def list_installed_templates(
+63.     default_config: bool | dict[str, Any], passed_config_file: str | None
+64. ) -> None:
+65.     """List installed (locally cloned) templates. Use cookiecutter --list-installed."""
+66.     config = get_user_config(passed_config_file, default_config)
+67.     cookiecutter_folder: str = config['cookiecutters_dir']
+68.     if not os.path.exists(cookiecutter_folder):
+69.         click.echo(
+70.             f"Error: Cannot list installed templates. "
+71.             f"Folder does not exist: {cookiecutter_folder}"
+72.         )
+73.         sys.exit(-1)
+74. 
+75.     template_names = [
+76.         folder
+77.         for folder in os.listdir(cookiecutter_folder)
+78.         if os.path.exists(
+79.             os.path.join(cookiecutter_folder, folder, 'cookiecutter.json')
+80.         )
+81.     ]
+82.     click.echo(f'{len(template_names)} installed templates: ')
+83.     for name in template_names:
+84.         click.echo(f' * {name}')
+85. 
+86. 
+87. @click.command(context_settings={"help_option_names": ['-h', '--help']})
+88. @click.version_option(__version__, '-V', '--version', message=version_msg())
+89. @click.argument('template', required=False)
+90. @click.argument('extra_context', nargs=-1, callback=validate_extra_context)
+91. @click.option(
+92.     '--no-input',
+93.     is_flag=True,
+94.     help='Do not prompt for parameters and only use cookiecutter.json file content. '
+95.     'Defaults to deleting any cached resources and redownloading them. '
+96.     'Cannot be combined with the --replay flag.',
+97. )
+98. @click.option(
+99.     '-c',
+100.     '--checkout',
+101.     help='branch, tag or commit to checkout after git clone',
+102. )
+103. @click.option(
+104.     '--directory',
+105.     help='Directory within repo that holds cookiecutter.json file '
+106.     'for advanced repositories with multi templates in it',
+107. )
+108. @click.option(
+109.     '-v', '--verbose', is_flag=True, help='Print debug information', default=False
+110. )
+111. @click.option(
+112.     '--replay',
+113.     is_flag=True,
+114.     help='Do not prompt for parameters and only use information entered previously. '
+115.     'Cannot be combined with the --no-input flag or with extra configuration passed.',
+116. )
+117. @click.option(
+118.     '--replay-file',
+119.     type=click.Path(),
+120.     default=None,
+121.     help='Use this file for replay instead of the default.',
+122. )
+123. @click.option(
+124.     '-f',
+125.     '--overwrite-if-exists',
+126.     is_flag=True,
+127.     help='Overwrite the contents of the output directory if it already exists',
+128. )
+129. @click.option(
+130.     '-s',
+131.     '--skip-if-file-exists',
+132.     is_flag=True,
+133.     help='Skip the files in the corresponding directories if they already exist',
+134.     default=False,
+135. )
+136. @click.option(
+137.     '-o',
+138.     '--output-dir',
+139.     default='.',
+140.     type=click.Path(),
+141.     help='Where to output the generated project dir into',
+142. )
+143. @click.option(
+144.     '--config-file', type=click.Path(), default=None, help='User configuration file'
+145. )
+146. @click.option(
+147.     '--default-config',
+148.     is_flag=True,
+149.     help='Do not load a config file. Use the defaults instead',
+150. )
+151. @click.option(
+152.     '--debug-file',
+153.     type=click.Path(),
+154.     default=None,
+155.     help='File to be used as a stream for DEBUG logging',
+156. )
+157. @click.option(
+158.     '--accept-hooks',
+159.     type=click.Choice(['yes', 'ask', 'no']),
+160.     default='yes',
+161.     help='Accept pre/post hooks',
+162. )
+163. @click.option(
+164.     '--log-format',
+165.     type=click.Choice(['text', 'json']),
+166.     default='text',
+167.     help='Log output format: text for human-readable, json for structured logging',
+168. )
+169. @click.option(
+170.     '-l', '--list-installed', is_flag=True, help='List currently installed templates.'
+171. )
+172. @click.option(
+173.     '--keep-project-on-failure',
+174.     is_flag=True,
+175.     help='Do not delete project folder on failure',
+176. )
+177. def main(
+178.     template: str,
+179.     extra_context: dict[str, Any],
+180.     no_input: bool,
+181.     checkout: str,
+182.     verbose: bool,
+183.     replay: bool | str,
+184.     overwrite_if_exists: bool,
+185.     output_dir: str,
+186.     config_file: str | None,
+187.     default_config: bool,
+188.     debug_file: str | None,
+189.     directory: str,
+190.     skip_if_file_exists: bool,
+191.     accept_hooks: Literal['yes', 'ask', 'no'],
+192.     log_format: str,
+193.     replay_file: str | None,
+194.     list_installed: bool,
+195.     keep_project_on_failure: bool,
+196. ) -> None:
+197.     """Create a project from a Cookiecutter project template (TEMPLATE).
+198. 
+199.     Cookiecutter is free and open source software, developed and managed by
+200.     volunteers. If you would like to help out or fund the project, please get
+201.     in touch at https://github.com/cookiecutter/cookiecutter.
+202.     """
+203.     # Commands that should work without arguments
+204.     if list_installed:
+205.         list_installed_templates(default_config, config_file)
+206.         sys.exit(0)
+207. 
+208.     # Raising usage, after all commands that should work without args.
+209.     if not template or template.lower() == 'help':
+210.         click.echo(click.get_current_context().get_help())
+211.         sys.exit(0)
+212. 
+213.     configure_logger(
+214.         stream_level='DEBUG' if verbose else 'INFO',
+215.         debug_file=debug_file,
+216.         output_format=log_format,
+217.     )
+218. 
+219.     # If needed, prompt the user to ask whether or not they want to execute
+220.     # the pre/post hooks.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 42s</sub>
+
+### 💬 Copilot
+
+I found the regression: the formatter selection was falling back to the DEBUG format in normal mode. Applying the smallest fix now.
+
+---
+
+<sub>⏱️ 42s</sub>
+
+### ✅ `apply_patch`
+
+<details>
+<summary>Arguments</summary>
+
+```json
+"*** Begin Patch\n*** Update File: /tmp/bugbash_feature-cookiecutter-json_log_format-logic_algorithm-6b251048_goldeneye_h3h5tvfv/repo/cookiecutter/log.py\n@@\n-        if LOG_LEVELS[fmt_name] < target_level:\n+        if LOG_LEVELS[fmt_name] <= target_level:\n             best_format = fmt_string\n*** End Patch\n"
+```
+
+</details>
+
+```
+Modified 1 file(s): /tmp/bugbash_feature-cookiecutter-json_log_format-logic_algorithm-6b251048_goldeneye_h3h5tvfv/repo/cookiecutter/log.py
+```
+
+
+---
+
+<sub>⏱️ 59s</sub>
+
+### ✅ `bash`
+
+**Run logging test and full suite**
+
+$ docker exec bugbash-bb827211 bash -lc 'cd /repo && python3 -m pytest tests/test_log.py::test_info_stdout_logging -xvs && python3 -m pytest -q'
+
+<details>
+<summary>16 lines</summary>
+
+```
+Output too large to read at once (39.7 KB). Saved to: /tmp/copilot-tool-output-1776668791495-mzyd6s.txt
+Consider using tools like grep (for searching), head/tail (for viewing start/end), view with view_range (for specific sections), or jq (for JSON) to examine portions of the output.
+
+Preview (first 500 chars):
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-8.4.1, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: cov-6.2.1, mock-3.14.1, anyio-4.10.0
+collecting ... collected 1 item
+
+tests/test_log.py::test_info_stdout_logging INFO: Welcome to Cookiecutter
+INFO: Loading user config from home dir
+ERROR: Aw, snap! Something went wrong
+PASSED
+
+===========================
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 7s</sub>
+
+### 💬 Copilot
+
+The regression is fixed; I’m just collecting the final patch details now.
+
+---
+
+<sub>⏱️ 1m 7s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/copilot-tool-output-1776668791495-mzyd6s.txt.**
+
+/tmp/copilot-tool-output-1776668791495-mzyd6s.txt (lines -40--1)
+
+<details>
+<summary>459 lines</summary>
+
+```
+-40. ============================= test session starts ==============================
+-39. platform linux -- Python 3.10.20, pytest-8.4.1, pluggy-1.6.0 -- /usr/local/bin/python3
+-38. cachedir: .pytest_cache
+-37. rootdir: /repo
+-36. configfile: pyproject.toml
+-35. plugins: cov-6.2.1, mock-3.14.1, anyio-4.10.0
+-34. collecting ... collected 1 item
+-33. 
+-32. tests/test_log.py::test_info_stdout_logging INFO: Welcome to Cookiecutter
+-31. INFO: Loading user config from home dir
+-30. ERROR: Aw, snap! Something went wrong
+-29. PASSED
+-28. 
+-27. ================================ tests coverage ================================
+-26. _______________ coverage: platform linux, python 3.10.20-final-0 _______________
+-25. 
+-24. Name                          Stmts   Miss  Cover   Missing
+-23. -----------------------------------------------------------
+-22. cookiecutter/__init__.py          2      0   100%
+-21. cookiecutter/cli.py              78     78     0%   3-269
+-20. cookiecutter/config.py           61     45    26%   38-39, 48-58, 63-86, 112-140
+-19. cookiecutter/environment.py      23     14    39%   28-43, 51-56, 71
+-18. cookiecutter/exceptions.py       26      4    85%   137-139, 143
+-17. cookiecutter/extensions.py       70     70     0%   3-175
+-16. cookiecutter/find.py             16     16     0%   3-38
+-15. cookiecutter/generate.py        202    202     0%   3-466
+-14. cookiecutter/hooks.py            91     91     0%   3-201
+-13. cookiecutter/log.py              42     14    67%   39-49, 96-103, 107
+-12. cookiecutter/main.py             73     73     0%   8-212
+-11. cookiecutter/prompt.py          191    191     0%   3-438
+-10. cookiecutter/replay.py           25     25     0%   7-51
+-9. cookiecutter/repository.py       42     42     0%   3-139
+-8. cookiecutter/utils.py            53     31    42%   31-32, 40, 48-53, 62-68, 76-77, 83-89, 94-99, 104-106
+-7. cookiecutter/vcs.py              63     63     0%   3-139
+-6. cookiecutter/zipfile.py          64     64     0%   3-125
+-5. -----------------------------------------------------------
+-4. TOTAL                          1122   1023     9%
+-3. ============================== 1 passed in 0.17s ===============================
+-2. ============================= test session starts ==============================
+-1. platform linux -- Python 3.10.20, pytest-8.4.1, pluggy-1.6.0 -- /usr/local/bin/python3
+0. cachedir: .pytest_cache
+1. rootdir: /repo
+2. configfile: pyproject.toml
+3. testpaths: tests
+4. plugins: cov-6.2.1, mock-3.14.1, anyio-4.10.0
+5. collecting ... collected 383 items
+6. 
+7. tests/replay/test_dump.py::test_value_error_if_key_missing_in_context PASSED [  0%]
+8. tests/replay/test_dump.py::test_ioerror_if_replay_dir_creation_fails PASSED [  0%]
+9. tests/replay/test_dump.py::test_run_json_dump PASSED                     [  0%]
+10. tests/replay/test_load.py::test_value_error_if_key_missing_in_context PASSED [  1%]
+11. tests/replay/test_load.py::test_io_error_if_no_replay_file PASSED        [  1%]
+12. tests/replay/test_load.py::test_run_json_load PASSED                     [  1%]
+13. tests/replay/test_replay.py::test_get_replay_file_name[bar] PASSED       [  1%]
+14. tests/replay/test_replay.py::test_get_replay_file_name[bar.json] PASSED  [  2%]
+15. tests/replay/test_replay.py::test_raise_on_invalid_mode[invalid_kwargs0] PASSED [  2%]
+16. tests/replay/test_replay.py::test_raise_on_invalid_mode[invalid_kwargs1] PASSED [  2%]
+17. tests/replay/test_replay.py::test_raise_on_invalid_mode[invalid_kwargs2] PASSED [  2%]
+18. tests/replay/test_replay.py::test_main_does_not_invoke_dump_but_load PASSED [  3%]
+19. tests/replay/test_replay.py::test_main_does_not_invoke_load_but_dump PASSED [  3%]
+20. tests/repository/test_abbreviation_expansion.py::test_abbreviation_expansion[Simple expansion] PASSED [  3%]
+21. tests/repository/test_abbreviation_expansion.py::test_abbreviation_expansion[Skip expansion (expansion not an abbreviation)] PASSED [  3%]
+22. tests/repository/test_abbreviation_expansion.py::test_abbreviation_expansion[Expansion prefix] PASSED [  4%]
+23. tests/repository/test_abbreviation_expansion.py::test_abbreviation_expansion[expansion_override_builtin] PASSED [  4%]
+24. tests/repository/test_abbreviation_expansion.py::test_abbreviation_expansion[expansion_prefix_ignores_suffix] PASSED [  4%]
+25. tests/repository/test_abbreviation_expansion.py::test_abbreviation_expansion[Correct expansion for builtin abbreviations (github)] PASSED [  4%]
+26. tests/repository/test_abbreviation_expansion.py::test_abbreviation_expansion[Correct expansion for builtin abbreviations (gitlab)] PASSED [  5%]
+27. tests/repository/test_abbreviation_expansion.py::test_abbreviation_expansion[Correct expansion for builtin abbreviations (bitbucket)] PASSED [  5%]
+28. tests/repository/test_abbreviation_expansion.py::test_abbreviation_expansion_prefix_not_0_in_braces PASSED [  5%]
+29. tests/repository/test_determine_repo_dir_clones_repo.py::test_zipfile_unzip[/path/to/zipfile.zip-False] PASSED [  6%]
+30. tests/repository/test_determine_repo_dir_clones_repo.py::test_zipfile_unzip[https://example.com/path/to/zipfile.zip-True] PASSED [  6%]
+31. tests/repository/test_determine_repo_dir_clones_repo.py::test_zipfile_unzip[http://example.com/path/to/zipfile.zip-True] PASSED [  6%]
+32. tests/repository/test_determine_repo_dir_clones_repo.py::test_repository_url_should_clone PASSED [  6%]
+33. tests/repository/test_determine_repo_dir_clones_repo.py::test_repository_url_with_no_context_file PASSED [  7%]
+34. tests/repository/test_determine_repo_dir_finds_existing_cookiecutter.py::test_should_find_existing_cookiecutter PASSED [  7%]
+35. tests/repository/test_determine_repo_dir_finds_subdirectories.py::test_should_find_existing_cookiecutter PASSED [  7%]
+36. tests/repository/test_determine_repo_dir_finds_subdirectories.py::test_local_repo_typo PASSED [  7%]
+37. tests/repository/test_determine_repository_should_use_local_repo.py::test_finds_local_repo PASSED [  8%]
+38. tests/repository/test_determine_repository_should_use_local_repo.py::test_local_repo_with_no_context_raises PASSED [  8%]
+39. tests/repository/test_determine_repository_should_use_local_repo.py::test_local_repo_typo PASSED [  8%]
+40. tests/repository/test_is_repo_url.py::test_is_zip_file[/path/to/zipfile.zip] PASSED [  8%]
+41. tests/repository/test_is_repo_url.py::test_is_zip_file[https://example.com/path/to/zipfile.zip] PASSED [  9%]
+42. tests/repository/test_is_repo_url.py::test_is_zip_file[http://example.com/path/to/zipfile.zip] PASSED [  9%]
+43. tests/repository/test_is_repo_url.py::test_is_repo_url_for_remote_urls[gitolite@server:team/repo] PASSED [  9%]
+44. tests/repository/test_is_repo_url.py::test_is_repo_url_for_remote_urls[git@github.com:audreyfeldroy/cookiecutter.git] PASSED [  9%]
+45. tests/repository/test_is_repo_url.py::test_is_repo_url_for_remote_urls[https://github.com/cookiecutter/cookiecutter.git] PASSED [ 10%]
+46. tests/repository/test_is_repo_url.py::test_is_repo_url_for_remote_urls[git+https://private.com/gitrepo] PASSED [ 10%]
+47. tests/repository/test_is_repo_url.py::test_is_repo_url_for_remote_urls[hg+https://private.com/mercurialrepo] PASSED [ 10%]
+48. tests/repository/test_is_repo_url.py::test_is_repo_url_for_remote_urls[https://bitbucket.org/pokoli/cookiecutter.hg] PASSED [ 10%]
+49. tests/repository/test_is_repo_url.py::test_is_repo_url_for_remote_urls[file://server/path/to/repo.git] PASSED [ 11%]
+50. tests/repository/test_is_repo_url.py::test_is_repo_url_for_local_urls[/audreyr/cookiecutter.git] PASSED [ 11%]
+51. tests/repository/test_is_repo_url.py::test_is_repo_url_for_local_urls[/home/audreyr/cookiecutter] PASSED [ 11%]
+52. tests/repository/test_is_repo_url.py::test_is_repo_url_for_local_urls[c:\\users\\foo\\appdata\\local\\temp\\1\\pytest-0\\test_default_output_dir0\\template] PASSED [ 12%]
+53. tests/repository/test_is_repo_url.py::test_expand_abbreviations PASSED   [ 12%]
+54. tests/repository/test_repository_has_cookiecutter_json.py::test_valid_repository PASSED [ 12%]
+55. tests/repository/test_repository_has_cookiecutter_json.py::test_invalid_repository[tests/fake-repo-bad] PASSED [ 12%]
+56. tests/repository/test_repository_has_cookiecutter_json.py::test_invalid_repository[tests/unknown-repo] PASSED [ 13%]
+57. tests/test_abort_generate_on_hook_error.py::test_hooks_raises_errors[pre_gen_hook_raises_error] PASSED [ 13%]
+58. tests/test_abort_generate_on_hook_error.py::test_hooks_raises_errors[post_gen_hook_raises_error] PASSED [ 13%]
+59. tests/test_cli.py::test_cli_version[-V] PASSED                           [ 13%]
+60. tests/test_cli.py::test_cli_version[--version] PASSED                    [ 14%]
+61. tests/test_cli.py::test_cli_error_on_existing_output_directory PASSED    [ 14%]
+62. tests/test_cli.py::test_cli PASSED                                       [ 14%]
+63. tests/test_cli.py::test_cli_verbose PASSED                               [ 14%]
+64. tests/test_cli.py::test_cli_replay PASSED                                [ 15%]
+65. tests/test_cli.py::test_cli_replay_file PASSED                           [ 15%]
+66. tests/test_cli.py::test_cli_replay_generated PASSED                      [ 15%]
+67. tests/test_cli.py::test_cli_exit_on_noinput_and_replay PASSED            [ 15%]
+68. tests/test_cli.py::test_run_cookiecutter_on_overwrite_if_exists_and_replay[-f] PASSED [ 16%]
+69. tests/test_cli.py::test_run_cookiecutter_on_overwrite_if_exists_and_replay[--overwrite-if-exists] PASSED [ 16%]
+70. tests/test_cli.py::test_cli_overwrite_if_exists_when_output_dir_does_not_exist[-f] PASSED [ 16%]
+71. tests/test_cli.py::test_cli_overwrite_if_exists_when_output_dir_does_not_exist[--overwrite-if-exists] PASSED [ 16%]
+72. tests/test_cli.py::test_cli_overwrite_if_exists_when_output_dir_exists[-f] PASSED [ 17%]
+73. tests/test_cli.py::test_cli_overwrite_if_exists_when_output_dir_exists[--overwrite-if-exists] PASSED [ 17%]
+74. tests/test_cli.py::test_cli_output_dir[-o] PASSED                        [ 17%]
+75. tests/test_cli.py::test_cli_output_dir[--output-dir] PASSED              [ 18%]
+76. tests/test_cli.py::test_cli_help[-h] PASSED                              [ 18%]
+77. tests/test_cli.py::test_cli_help[--help] PASSED                          [ 18%]
+78. tests/test_cli.py::test_cli_help[help] PASSED                            [ 18%]
+79. tests/test_cli.py::test_user_config PASSED                               [ 19%]
+80. tests/test_cli.py::test_default_user_config_overwrite PASSED             [ 19%]
+81. tests/test_cli.py::test_default_user_config PASSED                       [ 19%]
+82. tests/test_cli.py::test_echo_undefined_variable_error PASSED             [ 19%]
+83. tests/test_cli.py::test_echo_unknown_extension_error PASSED              [ 20%]
+84. tests/test_cli.py::test_local_extension PASSED                           [ 20%]
+85. tests/test_cli.py::test_local_extension_not_available PASSED             [ 20%]
+86. tests/test_cli.py::test_cli_extra_context PASSED                         [ 20%]
+87. tests/test_cli.py::test_cli_extra_context_invalid_format PASSED          [ 21%]
+88. tests/test_cli.py::test_debug_file_non_verbose PASSED                    [ 21%]
+89. tests/test_cli.py::test_debug_file_verbose PASSED                        [ 21%]
+90. tests/test_cli.py::test_debug_list_installed_templates PASSED            [ 21%]
+91. tests/test_cli.py::test_debug_list_installed_templates_failure PASSED    [ 22%]
+92. tests/test_cli.py::test_directory_repo PASSED                            [ 22%]
+93. tests/test_cli.py::test_cli_accept_hooks[-o---accept-hooks=yes-None-True] PASSED [ 22%]
+94. tests/test_cli.py::test_cli_accept_hooks[-o---accept-hooks=no-None-False] PASSED [ 22%]
+95. tests/test_cli.py::test_cli_accept_hooks[-o---accept-hooks=ask-yes-True] PASSED [ 23%]
+96. tests/test_cli.py::test_cli_accept_hooks[-o---accept-hooks=ask-no-False] PASSED [ 23%]
+97. tests/test_cli.py::test_cli_accept_hooks[--output-dir---accept-hooks=yes-None-True] PASSED [ 23%]
+98. tests/test_cli.py::test_cli_accept_hooks[--output-dir---accept-hooks=no-None-False] PASSED [ 24%]
+99. tests/test_cli.py::test_cli_accept_hooks[--output-dir---accept-hooks=ask-yes-True] PASSED [ 24%]
+100. tests/test_cli.py::test_cli_accept_hooks[--output-dir---accept-hooks=ask-no-False] PASSED [ 24%]
+101. tests/test_cli.py::test_cli_with_json_decoding_error PASSED              [ 24%]
+102. tests/test_cli.py::test_cli_with_pre_prompt_hook PASSED                  [ 25%]
+103. tests/test_cli.py::test_cli_with_pre_prompt_hook_fail PASSED             [ 25%]
+104. tests/test_cookiecutter_invocation.py::test_should_invoke_main PASSED    [ 25%]
+105. tests/test_cookiecutter_local_no_input.py::test_cookiecutter_no_input_return_project_dir[tests/fake-repo-pre/] PASSED [ 25%]
+106. tests/test_cookiecutter_local_no_input.py::test_cookiecutter_no_input_return_project_dir[tests/fake-repo-pre] PASSED [ 26%]
+107. tests/test_cookiecutter_local_no_input.py::test_cookiecutter_no_input_extra_context PASSED [ 26%]
+108. tests/test_cookiecutter_local_no_input.py::test_cookiecutter_templated_context PASSED [ 26%]
+109. tests/test_cookiecutter_local_no_input.py::test_cookiecutter_no_input_return_rendered_file PASSED [ 26%]
+110. tests/test_cookiecutter_local_no_input.py::test_cookiecutter_dict_values_in_context PASSED [ 27%]
+111. tests/test_cookiecutter_local_no_input.py::test_cookiecutter_template_cleanup PASSED [ 27%]
+112. tests/test_cookiecutter_local_with_input.py::test_cookiecutter_local_with_input PASSED [ 27%]
+113. tests/test_cookiecutter_local_with_input.py::test_cookiecutter_input_extra_context PASSED [ 27%]
+114. tests/test_cookiecutter_nested_templates.py::test_cookiecutter_nested_templates[fake-nested-templates-fake-project] PASSED [ 28%]
+115. tests/test_cookiecutter_nested_templates.py::test_cookiecutter_nested_templates[fake-nested-templates-old-style-fake-package] PASSED [ 28%]
+116. tests/test_custom_extensions_in_hooks.py::test_hook_with_extension[pre_gen_hook] PASSED [ 28%]
+117. tests/test_custom_extensions_in_hooks.py::test_hook_with_extension[post_gen_hook] PASSED [ 28%]
+118. tests/test_default_extensions.py::test_jinja2_time_extension PASSED      [ 29%]
+119. tests/test_default_extensions.py::test_jinja2_slugify_extension PASSED   [ 29%]
+120. tests/test_default_extensions.py::test_jinja2_uuid_extension PASSED      [ 29%]
+121. tests/test_environment.py::test_env_should_raise_for_unknown_extension PASSED [ 30%]
+122. tests/test_environment.py::test_env_should_come_with_default_extensions PASSED [ 30%]
+123. tests/test_exceptions.py::test_undefined_variable_to_str PASSED          [ 30%]
+124. tests/test_find.py::test_find_template[template with default jinja strings] PASSED [ 30%]
+125. tests/test_find.py::test_find_template[template with custom jinja strings] PASSED [ 31%]
+126. tests/test_find.py::test_find_template[template with custom jinja strings but folder with default jinja strings] PASSED [ 31%]
+127. tests/test_find.py::test_find_template[template missing folder] PASSED   [ 31%]
+128. tests/test_generate_context.py::test_generate_context[input_params0-expected_context0] PASSED [ 31%]
+129. tests/test_generate_context.py::test_generate_context[input_params1-expected_context1] PASSED [ 32%]
+130. tests/test_generate_context.py::test_generate_context[input_params2-expected_context2] PASSED [ 32%]
+131. tests/test_generate_context.py::test_generate_context[input_params3-expected_context3] PASSED [ 32%]
+132. tests/test_generate_context.py::test_generate_context_with_json_decoding_error PASSED [ 32%]
+133. tests/test_generate_context.py::test_default_context_replacement_in_generate_context PASSED [ 33%]
+134. tests/test_generate_context.py::test_generate_context_decodes_non_ascii_chars PASSED [ 33%]
+135. tests/test_generate_context.py::test_apply_overwrites_does_include_unused_variables PASSED [ 33%]
+136. tests/test_generate_context.py::test_apply_overwrites_sets_non_list_value PASSED [ 33%]
+137. tests/test_generate_context.py::test_apply_overwrites_does_not_modify_choices_for_invalid_overwrite PASSED [ 34%]
+138. tests/test_generate_context.py::test_apply_overwrites_invalid_overwrite PASSED [ 34%]
+139. tests/test_generate_context.py::test_apply_overwrites_sets_multichoice_values PASSED [ 34%]
+140. tests/test_generate_context.py::test_apply_overwrites_invalid_multichoice_values PASSED [ 34%]
+141. tests/test_generate_context.py::test_apply_overwrites_error_additional_values PASSED [ 35%]
+142. tests/test_generate_context.py::test_apply_overwrites_in_dictionaries PASSED [ 35%]
+143. tests/test_generate_context.py::test_apply_overwrites_sets_default_for_choice_variable PASSED [ 35%]
+144. tests/test_generate_context.py::test_apply_overwrites_in_nested_dict PASSED [ 36%]
+145. tests/test_generate_context.py::test_apply_overwrite_context_as_in_nested_dict_with_additional_values PASSED [ 36%]
+146. tests/test_generate_context.py::test_apply_overwrites_in_nested_dict_additional_values PASSED [ 36%]
+147. tests/test_generate_context.py::test_apply_overwrites_overwrite_value_as_boolean_string[1-expected0] PASSED [ 36%]
+148. tests/test_generate_context.py::test_apply_overwrites_overwrite_value_as_boolean_string[true-expected1] PASSED [ 37%]
+149. tests/test_generate_context.py::test_apply_overwrites_overwrite_value_as_boolean_string[t-expected2] PASSED [ 37%]
+150. tests/test_generate_context.py::test_apply_overwrites_overwrite_value_as_boolean_string[yes-expected3] PASSED [ 37%]
+151. tests/test_generate_context.py::test_apply_overwrites_overwrite_value_as_boolean_string[y-expected4] PASSED [ 37%]
+152. tests/test_generate_context.py::test_apply_overwrites_overwrite_value_as_boolean_string[on-expected5] PASSED [ 38%]
+153. tests/test_generate_context.py::test_apply_overwrites_overwrite_value_as_boolean_string[0-expected6] PASSED [ 38%]
+154. tests/test_generate_context.py::test_apply_overwrites_overwrite_value_as_boolean_string[false-expected7] PASSED [ 38%]
+155. tests/test_generate_context.py::test_apply_overwrites_overwrite_value_as_boolean_string[f-expected8] PASSED [ 38%]
+156. tests/test_generate_context.py::test_apply_overwrites_overwrite_value_as_boolean_string[no-expected9] PASSED [ 39%]
+157. tests/test_generate_context.py::test_apply_overwrites_overwrite_value_as_boolean_string[n-expected10] PASSED [ 39%]
+158. tests/test_generate_context.py::test_apply_overwrites_overwrite_value_as_boolean_string[off-expected11] PASSED [ 39%]
+159. tests/test_generate_context.py::test_apply_overwrites_error_overwrite_value_as_boolean_string PASSED [ 39%]
+160. tests/test_generate_copy_without_render.py::test_generate_copy_without_render_extensions PASSED [ 40%]
+161. tests/test_generate_copy_without_render_override.py::test_generate_copy_without_render_extensions PASSED [ 40%]
+162. tests/test_generate_file.py::test_generate_file PASSED                   [ 40%]
+163. tests/test_generate_file.py::test_generate_file_jsonify_filter PASSED    [ 40%]
+164. tests/test_generate_file.py::test_generate_file_random_ascii_string[True-10] PASSED [ 41%]
+165. tests/test_generate_file.py::test_generate_file_random_ascii_string[True-40] PASSED [ 41%]
+166. tests/test_generate_file.py::test_generate_file_random_ascii_string[False-10] PASSED [ 41%]
+167. tests/test_generate_file.py::test_generate_file_random_ascii_string[False-40] PASSED [ 42%]
+168. tests/test_generate_file.py::test_generate_file_with_true_condition PASSED [ 42%]
+169. tests/test_generate_file.py::test_generate_file_with_false_condition PASSED [ 42%]
+170. tests/test_generate_file.py::test_generate_file_verbose_template_syntax_error PASSED [ 42%]
+171. tests/test_generate_file.py::test_generate_file_does_not_translate_lf_newlines_to_crlf PASSED [ 43%]
+172. tests/test_generate_file.py::test_generate_file_does_not_translate_crlf_newlines_to_lf PASSED [ 43%]
+173. tests/test_generate_file.py::test_generate_file_handles_mixed_line_endings PASSED [ 43%]
+174. tests/test_generate_files.py::test_generate_files_nontemplated_exception PASSED [ 43%]
+175. tests/test_generate_files.py::test_generate_files PASSED                 [ 44%]
+176. tests/test_generate_files.py::test_generate_files_with_linux_newline PASSED [ 44%]
+177. tests/test_generate_files.py::test_generate_files_with_jinja2_environment PASSED [ 44%]
+178. tests/test_generate_files.py::test_generate_files_with_trailing_newline_forced_to_linux_by_context PASSED [ 44%]
+179. tests/test_generate_files.py::test_generate_files_with_windows_newline PASSED [ 45%]
+180. tests/test_generate_files.py::test_generate_files_with_windows_newline_forced_to_linux_by_context PASSED [ 45%]
+181. tests/test_generate_files.py::test_generate_files_binaries PASSED        [ 45%]
+182. tests/test_generate_files.py::test_generate_files_absolute_path PASSED   [ 45%]
+183. tests/test_generate_files.py::test_generate_files_output_dir PASSED      [ 46%]
+184. tests/test_generate_files.py::test_generate_files_permissions PASSED     [ 46%]
+185. tests/test_generate_files.py::test_generate_files_with_overwrite_if_exists_with_skip_if_file_exists PASSED [ 46%]
+186. tests/test_generate_files.py::test_generate_files_with_skip_if_file_exists PASSED [ 46%]
+187. tests/test_generate_files.py::test_generate_files_with_overwrite_if_exists PASSED [ 47%]
+188. tests/test_generate_files.py::test_raise_undefined_variable_file_name PASSED [ 47%]
+189. tests/test_generate_files.py::test_raise_undefined_variable_file_name_existing_project PASSED [ 47%]
+190. tests/test_generate_files.py::test_raise_undefined_variable_file_content PASSED [ 48%]
+191. tests/test_generate_files.py::test_raise_undefined_variable_dir_name PASSED [ 48%]
+192. tests/test_generate_files.py::test_keep_project_dir_on_failure PASSED    [ 48%]
+193. tests/test_generate_files.py::test_raise_undefined_variable_dir_name_existing_project PASSED [ 48%]
+194. tests/test_generate_files.py::test_raise_undefined_variable_project_dir PASSED [ 49%]
+195. tests/test_generate_files.py::test_raise_empty_dir_name PASSED           [ 49%]
+196. tests/test_generate_hooks.py::test_ignore_hooks_dirs PASSED              [ 49%]
+197. tests/test_generate_hooks.py::test_run_python_hooks PASSED               [ 49%]
+198. tests/test_generate_hooks.py::test_run_python_hooks_cwd PASSED           [ 50%]
+199. tests/test_generate_hooks.py::test_empty_hooks PASSED                    [ 50%]
+200. tests/test_generate_hooks.py::test_oserror_hooks PASSED                  [ 50%]
+201. tests/test_generate_hooks.py::test_run_failing_hook_removes_output_directory PASSED [ 50%]
+202. tests/test_generate_hooks.py::test_run_failing_hook_preserves_existing_output_directory PASSED [ 51%]
+203. tests/test_generate_hooks.py::test_run_shell_hooks PASSED                [ 51%]
+204. tests/test_generate_hooks.py::test_run_shell_hooks_win SKIPPED (Win only
+205. test)                                                                    [ 51%]
+206. tests/test_generate_hooks.py::test_ignore_shell_hooks PASSED             [ 51%]
+207. tests/test_generate_hooks.py::test_deprecate_run_hook_from_repo_dir PASSED [ 52%]
+208. tests/test_get_config.py::test_merge_configs PASSED                      [ 52%]
+209. tests/test_get_config.py::test_get_config PASSED                         [ 52%]
+210. tests/test_get_config.py::test_get_config_does_not_exist PASSED          [ 53%]
+211. tests/test_get_config.py::test_invalid_config PASSED                     [ 53%]
+212. tests/test_get_config.py::test_get_config_with_defaults PASSED           [ 53%]
+213. tests/test_get_config.py::test_get_config_empty_config_file PASSED       [ 53%]
+214. tests/test_get_config.py::test_get_config_invalid_file_with_array_as_top_level_element PASSED [ 54%]
+215. tests/test_get_config.py::test_get_config_invalid_file_with_multiple_docs PASSED [ 54%]
+216. tests/test_get_user_config.py::test_get_user_config_valid PASSED         [ 54%]
+217. tests/test_get_user_config.py::test_get_user_config_invalid PASSED       [ 54%]
+218. tests/test_get_user_config.py::test_get_user_config_nonexistent PASSED   [ 55%]
+219. tests/test_get_user_config.py::test_specify_config_path PASSED           [ 55%]
+220. tests/test_get_user_config.py::test_default_config_path PASSED           [ 55%]
+221. tests/test_get_user_config.py::test_default_config_from_env_variable PASSED [ 55%]
+222. tests/test_get_user_config.py::test_force_default_config PASSED          [ 56%]
+223. tests/test_get_user_config.py::test_expand_user_for_directories_in_config PASSED [ 56%]
+224. tests/test_get_user_config.py::test_expand_vars_for_directories_in_config PASSED [ 56%]
+225. tests/test_get_user_config.py::test_specify_config_values PASSED         [ 56%]
+226. tests/test_hooks.py::TestFindHooks::test_find_hook PASSED                [ 57%]
+227. tests/test_hooks.py::TestFindHooks::test_no_hooks PASSED                 [ 57%]
+228. tests/test_hooks.py::TestFindHooks::test_unknown_hooks_dir PASSED        [ 57%]
+229. tests/test_hooks.py::TestFindHooks::test_hook_not_found PASSED           [ 57%]
+230. tests/test_hooks.py::TestExternalHooks::test_run_script PASSED           [ 58%]
+231. tests/test_hooks.py::TestExternalHooks::test_run_failing_script PASSED   [ 58%]
+232. tests/test_hooks.py::TestExternalHooks::test_run_failing_script_enoexec PASSED [ 58%]
+233. tests/test_hooks.py::TestExternalHooks::test_run_script_cwd PASSED       [ 59%]
+234. tests/test_hooks.py::TestExternalHooks::test_run_script_with_context PASSED [ 59%]
+235. tests/test_hooks.py::TestExternalHooks::test_run_hook PASSED             [ 59%]
+236. tests/test_hooks.py::TestExternalHooks::test_run_failing_hook PASSED     [ 59%]
+237. tests/test_hooks.py::test_ignore_hook_backup_files PASSED                [ 60%]
+238. tests/test_log.py::test_info_stdout_logging PASSED                       [ 60%]
+239. tests/test_log.py::test_debug_stdout_logging PASSED                      [ 60%]
+240. tests/test_log.py::test_debug_file_logging PASSED                        [ 60%]
+241. tests/test_main.py::test_original_cookiecutter_options_preserved_in__cookiecutter PASSED [ 61%]
+242. tests/test_main.py::test_replay_dump_template_name PASSED                [ 61%]
+243. tests/test_main.py::test_replay_load_template_name PASSED                [ 61%]
+244. tests/test_main.py::test_custom_replay_file PASSED                       [ 61%]
+245. tests/test_output_folder.py::test_output_folder PASSED                   [ 62%]
+246. tests/test_output_folder.py::test_exception_when_output_folder_exists PASSED [ 62%]
+247. tests/test_pre_prompt_hooks.py::test_run_pre_prompt_python_hook PASSED   [ 62%]
+248. tests/test_pre_prompt_hooks.py::test_run_pre_prompt_python_hook_fail PASSED [ 62%]
+249. tests/test_pre_prompt_hooks.py::test_run_pre_prompt_shell_hook PASSED    [ 63%]
+250. tests/test_preferred_encoding.py::test_not_ascii PASSED                  [ 63%]
+251. tests/test_prompt.py::TestRenderVariable::test_convert_to_str[1-1] PASSED [ 63%]
+252. tests/test_prompt.py::TestRenderVariable::test_convert_to_str[True-True] PASSED [ 63%]
+253. tests/test_prompt.py::TestRenderVariable::test_convert_to_str[foo-foo] PASSED [ 64%]
+254. tests/test_prompt.py::TestRenderVariable::test_convert_to_str[{{cookiecutter.project}}-foobar] PASSED [ 64%]
+255. tests/test_prompt.py::TestRenderVariable::test_convert_to_str[None-None] PASSED [ 64%]
+256. tests/test_prompt.py::TestRenderVariable::test_convert_to_str_complex_variables[raw_var0-rendered_var0] PASSED [ 65%]
+257. tests/test_prompt.py::TestRenderVariable::test_convert_to_str_complex_variables[raw_var1-rendered_var1] PASSED [ 65%]
+258. tests/test_prompt.py::TestRenderVariable::test_convert_to_str_complex_variables[raw_var2-rendered_var2] PASSED [ 65%]
+259. tests/test_prompt.py::TestPrompt::test_prompt_for_config[ASCII default prompt/input] PASSED [ 65%]
+260. tests/test_prompt.py::TestPrompt::test_prompt_for_config[Unicode default prompt/input] PASSED [ 66%]
+261. tests/test_prompt.py::TestPrompt::test_prompt_for_config_with_human_prompts[ASCII default prompt/input] PASSED [ 66%]
+262. tests/test_prompt.py::TestPrompt::test_prompt_for_config_with_human_choices[context0] PASSED [ 66%]
+263. tests/test_prompt.py::TestPrompt::test_prompt_for_config_with_human_choices[context1] PASSED [ 66%]
+264. tests/test_prompt.py::TestPrompt::test_prompt_for_config_with_human_choices[context2] PASSED [ 67%]
+265. tests/test_prompt.py::TestPrompt::test_prompt_for_config_dict PASSED     [ 67%]
+266. tests/test_prompt.py::TestPrompt::test_should_render_dict PASSED         [ 67%]
+267. tests/test_prompt.py::TestPrompt::test_should_render_deep_dict PASSED    [ 67%]
+268. tests/test_prompt.py::TestPrompt::test_should_render_deep_dict_with_human_prompts PASSED [ 68%]
+269. tests/test_prompt.py::TestPrompt::test_internal_use_no_human_prompts PASSED [ 68%]
+270. tests/test_prompt.py::TestPrompt::test_prompt_for_templated_config PASSED [ 68%]
+271. tests/test_prompt.py::TestPrompt::test_dont_prompt_for_private_context_var PASSED [ 68%]
+272. tests/test_prompt.py::TestPrompt::test_should_render_private_variables_with_two_underscores PASSED [ 69%]
+273. tests/test_prompt.py::TestPrompt::test_should_not_render_private_variables PASSED [ 69%]
+274. tests/test_prompt.py::TestReadUserChoice::test_should_invoke_read_user_choice PASSED [ 69%]
+275. tests/test_prompt.py::TestReadUserChoice::test_should_invoke_read_user_variable PASSED [ 69%]
+276. tests/test_prompt.py::TestReadUserChoice::test_should_render_choices PASSED [ 70%]
+277. tests/test_prompt.py::TestPromptChoiceForConfig::test_should_return_first_option_if_no_input PASSED [ 70%]
+278. tests/test_prompt.py::TestPromptChoiceForConfig::test_should_read_user_choice PASSED [ 70%]
+279. tests/test_prompt.py::TestPromptChoiceForConfig::test_empty_list_returns_empty_string PASSED [ 71%]
+280. tests/test_prompt.py::TestReadUserYesNo::test_should_invoke_read_user_yes_no[True] PASSED [ 71%]
+281. tests/test_prompt.py::TestReadUserYesNo::test_should_invoke_read_user_yes_no[False] PASSED [ 71%]
+282. tests/test_prompt.py::TestReadUserYesNo::test_boolean_parameter_no_input PASSED [ 71%]
+283. tests/test_prompt.py::test_undefined_variable[Undefined variable in cookiecutter dict] PASSED [ 72%]
+284. tests/test_prompt.py::test_undefined_variable[Undefined variable in cookiecutter dict with choices] PASSED [ 72%]
+285. tests/test_prompt.py::test_undefined_variable[Undefined variable in cookiecutter dict with dict_key] PASSED [ 72%]
+286. tests/test_prompt.py::test_undefined_variable[Undefined variable in cookiecutter dict with key_value] PASSED [ 72%]
+287. tests/test_prompt.py::test_cookiecutter_nested_templates[fake-nested-templates-fake-project] PASSED [ 73%]
+288. tests/test_prompt.py::test_cookiecutter_nested_templates[fake-nested-templates-old-style-fake-package] PASSED [ 73%]
+289. tests/test_prompt.py::test_cookiecutter_nested_templates_invalid_paths[] PASSED [ 73%]
+290. tests/test_prompt.py::test_cookiecutter_nested_templates_invalid_paths[/tmp] PASSED [ 73%]
+291. tests/test_prompt.py::test_cookiecutter_nested_templates_invalid_paths[/foo] PASSED [ 74%]
+292. tests/test_prompt.py::test_cookiecutter_nested_templates_invalid_win_paths[] SKIPPED [ 74%]
+293. tests/test_prompt.py::test_cookiecutter_nested_templates_invalid_win_paths[C:/tmp] SKIPPED [ 74%]
+294. tests/test_prompt.py::test_cookiecutter_nested_templates_invalid_win_paths[D:/tmp] SKIPPED [ 74%]
+295. tests/test_prompt.py::test_prompt_should_ask_and_rm_repo_dir PASSED      [ 75%]
+296. tests/test_prompt.py::test_prompt_should_ask_and_exit_on_user_no_answer PASSED [ 75%]
+297. tests/test_prompt.py::test_prompt_should_ask_and_rm_repo_file PASSED     [ 75%]
+298. tests/test_prompt.py::test_prompt_should_ask_and_keep_repo_on_no_reuse PASSED [ 75%]
+299. tests/test_prompt.py::test_prompt_should_ask_and_keep_repo_on_reuse PASSED [ 76%]
+300. tests/test_prompt.py::test_prompt_should_not_ask_if_no_input_and_rm_repo_dir PASSED [ 76%]
+301. tests/test_prompt.py::test_prompt_should_not_ask_if_no_input_and_rm_repo_file PASSED [ 76%]
+302. tests/test_read_repo_password.py::test_click_invocation PASSED           [ 77%]
+303. tests/test_read_user_choice.py::test_click_invocation[1-hello] PASSED    [ 77%]
+304. tests/test_read_user_choice.py::test_click_invocation[2-world] PASSED    [ 77%]
+305. tests/test_read_user_choice.py::test_click_invocation[3-foo] PASSED      [ 77%]
+306. tests/test_read_user_choice.py::test_click_invocation[4-bar] PASSED      [ 78%]
+307. tests/test_read_user_choice.py::test_raise_if_options_is_not_a_non_empty_list PASSED [ 78%]
+308. tests/test_read_user_dict.py::test_process_json_invalid_json PASSED      [ 78%]
+309. tests/test_read_user_dict.py::test_process_json_non_dict PASSED          [ 78%]
+310. tests/test_read_user_dict.py::test_process_json_valid_json PASSED        [ 79%]
+311. tests/test_read_user_dict.py::test_process_json_deep_dict PASSED         [ 79%]
+312. tests/test_read_user_dict.py::test_should_raise_type_error PASSED        [ 79%]
+313. tests/test_read_user_dict.py::test_should_call_prompt_with_process_json PASSED [ 79%]
+314. tests/test_read_user_dict.py::test_should_not_load_json_from_sentinel PASSED [ 80%]
+315. tests/test_read_user_dict.py::test_read_user_dict_default_value[\n] PASSED [ 80%]
+316. tests/test_read_user_dict.py::test_read_user_dict_default_value[\ndefault\n] PASSED [ 80%]
+317. tests/test_read_user_dict.py::test_json_prompt_process_response PASSED   [ 80%]
+318. tests/test_read_user_variable.py::test_click_invocation PASSED           [ 81%]
+319. tests/test_read_user_variable.py::test_input_loop_with_null_default_value PASSED [ 81%]
+320. tests/test_read_user_yes_no.py::test_click_invocation PASSED             [ 81%]
+321. tests/test_read_user_yes_no.py::test_yesno_prompt_process_response PASSED [ 81%]
+322. tests/test_repo_not_found.py::test_should_raise_error_if_repo_does_not_exist PASSED [ 82%]
+323. tests/test_specify_output_dir.py::test_api_invocation PASSED             [ 82%]
+324. tests/test_specify_output_dir.py::test_default_output_dir PASSED         [ 82%]
+325. tests/test_templates.py::test_build_templates[include] PASSED            [ 83%]
+326. tests/test_templates.py::test_build_templates[no-templates] PASSED       [ 83%]
+327. tests/test_templates.py::test_build_templates[extends] PASSED            [ 83%]
+328. tests/test_templates.py::test_build_templates[super] PASSED              [ 83%]
+329. tests/test_time_extension.py::test_tz_is_required PASSED                 [ 84%]
+330. tests/test_time_extension.py::test_utc_default_datetime_format PASSED    [ 84%]
+331. tests/test_time_extension.py::test_accept_valid_timezones[utc] PASSED    [ 84%]
+332. tests/test_time_extension.py::test_accept_valid_timezones[local] PASSED  [ 84%]
+333. tests/test_time_extension.py::test_accept_valid_timezones[Europe/Berlin] PASSED [ 85%]
+334. tests/test_time_extension.py::test_environment_datetime_format PASSED    [ 85%]
+335. tests/test_time_extension.py::test_add_time PASSED                       [ 85%]
+336. tests/test_time_extension.py::test_substract_time PASSED                 [ 85%]
+337. tests/test_time_extension.py::test_offset_with_format PASSED             [ 86%]
+338. tests/test_utils.py::test_force_delete PASSED                            [ 86%]
+339. tests/test_utils.py::test_rmtree PASSED                                  [ 86%]
+340. tests/test_utils.py::test_make_sure_path_exists PASSED                   [ 86%]
+341. tests/test_utils.py::test_make_sure_path_exists_correctly_handle_os_error PASSED [ 87%]
+342. tests/test_utils.py::test_work_in PASSED                                 [ 87%]
+343. tests/test_utils.py::test_work_in_without_path PASSED                    [ 87%]
+344. tests/test_utils.py::test_create_tmp_repo_dir PASSED                     [ 87%]
+345. tests/vcs/test_clone.py::test_clone_should_raise_if_vcs_not_installed PASSED [ 88%]
+346. tests/vcs/test_clone.py::test_clone_should_rstrip_trailing_slash_in_repo_url PASSED [ 88%]
+347. tests/vcs/test_clone.py::test_clone_should_abort_if_user_does_not_want_to_reclone PASSED [ 88%]
+348. tests/vcs/test_clone.py::test_clone_should_silent_exit_if_ok_to_reuse PASSED [ 89%]
+349. tests/vcs/test_clone.py::test_clone_should_invoke_vcs_command[git-https://github.com/hello/world.git-world] PASSED [ 89%]
+350. tests/vcs/test_clone.py::test_clone_should_invoke_vcs_command[hg-https://bitbucket.org/foo/bar-bar] PASSED [ 89%]
+351. tests/vcs/test_clone.py::test_clone_should_invoke_vcs_command[git-git@host:gitoliterepo-gitoliterepo] PASSED [ 89%]
+352. tests/vcs/test_clone.py::test_clone_should_invoke_vcs_command[git-git@gitlab.com:cookiecutter/cookiecutter.git-cookiecutter] PASSED [ 90%]
+353. tests/vcs/test_clone.py::test_clone_should_invoke_vcs_command[git-git@github.com:cookiecutter/cookiecutter.git-cookiecutter] PASSED [ 90%]
+354. tests/vcs/test_clone.py::test_clone_handles_repo_typo[fatal: repository 'https://github.com/hackebro/cookiedozer' not found] PASSED [ 90%]
+355. tests/vcs/test_clone.py::test_clone_handles_repo_typo[hg: abort: HTTP Error 404: Not Found] PASSED [ 90%]
+356. tests/vcs/test_clone.py::test_clone_handles_branch_typo[error: pathspec 'unknown_branch' did not match any file(s) known to git] PASSED [ 91%]
+357. tests/vcs/test_clone.py::test_clone_handles_branch_typo[hg: abort: unknown revision 'unknown_branch'!] PASSED [ 91%]
+358. tests/vcs/test_clone.py::test_clone_unknown_subprocess_error PASSED      [ 91%]
+359. tests/vcs/test_identify_repo.py::test_identify_known_repo[git+https://github.com/pytest-dev/cookiecutter-pytest-plugin.git-git-https://github.com/pytest-dev/cookiecutter-pytest-plugin.git] PASSED [ 91%]
+360. tests/vcs/test_identify_repo.py::test_identify_known_repo[hg+https://bitbucket.org/foo/bar.hg-hg-https://bitbucket.org/foo/bar.hg] PASSED [ 92%]
+361. tests/vcs/test_identify_repo.py::test_identify_known_repo[https://github.com/pytest-dev/cookiecutter-pytest-plugin.git-git-https://github.com/pytest-dev/cookiecutter-pytest-plugin.git] PASSED [ 92%]
+362. tests/vcs/test_identify_repo.py::test_identify_known_repo[https://bitbucket.org/foo/bar.hg-hg-https://bitbucket.org/foo/bar.hg] PASSED [ 92%]
+363. tests/vcs/test_identify_repo.py::test_identify_known_repo[https://github.com/audreyfeldroy/cookiecutter-pypackage.git-git-https://github.com/audreyfeldroy/cookiecutter-pypackage.git] PASSED [ 92%]
+364. tests/vcs/test_identify_repo.py::test_identify_known_repo[https://github.com/audreyfeldroy/cookiecutter-pypackage-git-https://github.com/audreyfeldroy/cookiecutter-pypackage] PASSED [ 93%]
+365. tests/vcs/test_identify_repo.py::test_identify_known_repo[git@gitorious.org:cookiecutter-gitorious/cookiecutter-gitorious.git-git-git@gitorious.org:cookiecutter-gitorious/cookiecutter-gitorious.git] PASSED [ 93%]
+366. tests/vcs/test_identify_repo.py::test_identify_known_repo[https://audreyr@bitbucket.org/audreyr/cookiecutter-bitbucket-hg-https://audreyr@bitbucket.org/audreyr/cookiecutter-bitbucket] PASSED [ 93%]
+367. tests/vcs/test_identify_repo.py::test_identify_raise_on_unknown_repo[foo+git] PASSED [ 93%]
+368. tests/vcs/test_identify_repo.py::test_identify_raise_on_unknown_repo[foo+hg] PASSED [ 94%]
+369. tests/vcs/test_identify_repo.py::test_identify_raise_on_unknown_repo[foo+bar] PASSED [ 94%]
+370. tests/vcs/test_identify_repo.py::test_identify_raise_on_unknown_repo[foobar] PASSED [ 94%]
+371. tests/vcs/test_identify_repo.py::test_identify_raise_on_unknown_repo[http://norepotypespecified.com] PASSED [ 95%]
+372. tests/vcs/test_is_vcs_installed.py::test_is_vcs_installed[-False] PASSED [ 95%]
+373. tests/vcs/test_is_vcs_installed.py::test_is_vcs_installed[None-False] PASSED [ 95%]
+374. tests/vcs/test_is_vcs_installed.py::test_is_vcs_installed[False-False] PASSED [ 95%]
+375. tests/vcs/test_is_vcs_installed.py::test_is_vcs_installed[/usr/local/bin/git-True] PASSED [ 96%]
+376. tests/zipfile/test_unzip.py::test_unzip_local_file PASSED                [ 96%]
+377. tests/zipfile/test_unzip.py::test_unzip_protected_local_file_environment_password PASSED [ 96%]
+378. tests/zipfile/test_unzip.py::test_unzip_protected_local_file_bad_environment_password PASSED [ 96%]
+379. tests/zipfile/test_unzip.py::test_unzip_protected_local_file_user_password_with_noinput PASSED [ 97%]
+380. tests/zipfile/test_unzip.py::test_unzip_protected_local_file_user_password PASSED [ 97%]
+381. tests/zipfile/test_unzip.py::test_unzip_protected_local_file_user_bad_password PASSED [ 97%]
+382. tests/zipfile/test_unzip.py::test_empty_zip_file PASSED                  [ 97%]
+383. tests/zipfile/test_unzip.py::test_non_repo_zip_file PASSED               [ 98%]
+384. tests/zipfile/test_unzip.py::test_bad_zip_file PASSED                    [ 98%]
+385. tests/zipfile/test_unzip.py::test_unzip_url PASSED                       [ 98%]
+386. tests/zipfile/test_unzip.py::test_unzip_url_with_empty_chunks PASSED     [ 98%]
+387. tests/zipfile/test_unzip.py::test_unzip_url_existing_cache PASSED        [ 99%]
+388. tests/zipfile/test_unzip.py::test_unzip_url_existing_cache_no_input PASSED [ 99%]
+389. tests/zipfile/test_unzip.py::test_unzip_should_abort_if_no_redownload PASSED [ 99%]
+390. tests/zipfile/test_unzip.py::test_unzip_is_ok_to_reuse PASSED            [100%]
+391. 
+392. ================================ tests coverage ================================
+393. _______________ coverage: platform linux, python 3.10.20-final-0 _______________
+394. 
+395. Name                          Stmts   Miss  Cover   Missing
+396. -----------------------------------------------------------
+397. cookiecutter/__init__.py          2      0   100%
+398. cookiecutter/cli.py              78      0   100%
+399. cookiecutter/config.py           61      0   100%
+400. cookiecutter/environment.py      23      0   100%
+401. cookiecutter/exceptions.py       26      0   100%
+402. cookiecutter/extensions.py       70      0   100%
+403. cookiecutter/find.py             16      0   100%
+404. cookiecutter/generate.py        202      0   100%
+405. cookiecutter/hooks.py            91      0   100%
+406. cookiecutter/log.py              42      8    81%   39-49, 97, 107
+407. cookiecutter/main.py             73      0   100%
+408. cookiecutter/prompt.py          191      0   100%
+409. cookiecutter/replay.py           25      0   100%
+410. cookiecutter/repository.py       42      0   100%
+411. cookiecutter/utils.py            53      0   100%
+412. cookiecutter/vcs.py              63      0   100%
+413. cookiecutter/zipfile.py          64      0   100%
+414. -----------------------------------------------------------
+415. TOTAL                          1122      8    99%
+416. ======================== 379 passed, 4 skipped in 8.24s ========================
+417. ___BEGIN___COMMAND_DONE_MARKER___0
+418.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 7s</sub>
+
+### ✅ `bash`
+
+**Show final patch**
+
+$ cd /tmp/bugbash_feature-cookiecutter-json_log_format-logic_algorithm-6b251048_goldeneye_h3h5tvfv/repo && git --no-pager diff
+
+<details>
+<summary>13 lines</summary>
+
+```diff
+diff --git a/cookiecutter/log.py b/cookiecutter/log.py
+index 17842fe..3e214be 100644
+--- a/cookiecutter/log.py
++++ b/cookiecutter/log.py
+@@ -62,7 +62,7 @@ def _resolve_format(stream_level: str) -> str:
+     target_level = LOG_LEVELS[stream_level]
+     best_format = None
+     for fmt_name, fmt_string in LOG_FORMATS.items():
+-        if LOG_LEVELS[fmt_name] < target_level:
++        if LOG_LEVELS[fmt_name] <= target_level:
+             best_format = fmt_string
+     return best_format if best_format is not None else LOG_FORMATS['DEBUG']
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 14s</sub>
+
+### 💬 Copilot
+
+Fixed the regression in `cookiecutter/log.py`: non-verbose logging now again uses the plain `LEVEL: message` format, while `--verbose` still shows logger/module names as intended.
+
+The root cause was a formatter-selection bug that always fell back to the DEBUG format for normal INFO output; I corrected that exact-level lookup with a one-line patch.
+
+---
+
+<sub>Generated by [GitHub Copilot CLI](https://github.com/features/copilot/cli)</sub>
