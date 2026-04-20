@@ -62,7 +62,7 @@ def _resolve_format(stream_level: str) -> str:
     target_level = LOG_LEVELS[stream_level]
     best_format = None
     for fmt_name, fmt_string in LOG_FORMATS.items():
-        if LOG_LEVELS[fmt_name] < target_level:
+        if LOG_LEVELS[fmt_name] <= target_level:
             best_format = fmt_string
     return best_format if best_format is not None else LOG_FORMATS['DEBUG']
 
